@@ -1,0 +1,144 @@
+{
+  "name": "Alcovia - Focus Session Completed",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "focus-session-completed",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "focus-session-completed"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Deduplicate: check if this session_id was already processed.\n// n8n Static Data persists across executions — acts as our dedup store.\nconst sessionId = $input.first().json.body?.event_id || $input.first().json.event_id;\n\nif (!sessionId) {\n  throw new Error('Missing event_id in payload');\n}\n\n// Access persistent static data (survives restarts)\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.processedSessions) {\n  staticData.processedSessions = {};\n}\n\nif (staticData.processedSessions[sessionId]) {\n  // Already processed — return a flag to skip downstream nodes\n  return [{ json: { duplicate: true, session_id: sessionId } }];\n}\n\n// Mark as processed immediately (before sending notification)\nstaticData.processedSessions[sessionId] = { processed_at: Date.now() };\n\n// Pass through the payload\nconst payload = $input.first().json.body || $input.first().json;\nreturn [{ json: { ...payload, duplicate: false, session_id: sessionId } }];"
+      },
+      "id": "dedup-check",
+      "name": "Dedup Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "not-duplicate",
+              "leftValue": "={{ $json.duplicate }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-not-duplicate",
+      "name": "If Not Duplicate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format the notification message\nconst data = $input.first().json;\nconst streak = data.focus_streak ?? 0;\nconst coinsEarned = data.coins_earned ?? 0;\nconst coinsTotal = data.coins_total ?? 0;\nconst duration = data.target_duration ?? 0;\n\nconst message = `🎯 Focus session complete!\\n` +\n  `⏱ Duration: ${duration} minutes\\n` +\n  `🔥 Streak: ${streak} day${streak !== 1 ? 's' : ''}\\n` +\n  `🪙 +${coinsEarned} coins (total: ${coinsTotal})\\n` +\n  `\\nKeep going — you're on a roll!`;\n\nreturn [{ json: { ...data, notification_message: message } }];"
+      },
+      "id": "format-message",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:3001/api/notify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ session_id: $json.session_id, student_id: $json.student_id, message: $json.notification_message, focus_streak: $json.focus_streak, coins_earned: $json.coins_earned, coins_total: $json.coins_total, target_duration: $json.target_duration, sent_at: Date.now() }) }}",
+        "options": {}
+      },
+      "id": "send-notification",
+      "name": "Send Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, session_id: $('Dedup Check').first().json.session_id, duplicate: false }) }}",
+        "options": {}
+      },
+      "id": "respond-ok",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1340, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, session_id: $json.session_id, duplicate: true, message: 'Already processed — notification skipped' }) }}",
+        "options": {}
+      },
+      "id": "respond-duplicate",
+      "name": "Respond Duplicate",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 420]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [{ "node": "Dedup Check", "type": "main", "index": 0 }]
+      ]
+    },
+    "Dedup Check": {
+      "main": [
+        [{ "node": "If Not Duplicate", "type": "main", "index": 0 }]
+      ]
+    },
+    "If Not Duplicate": {
+      "main": [
+        [{ "node": "Format Message", "type": "main", "index": 0 }],
+        [{ "node": "Respond Duplicate", "type": "main", "index": 0 }]
+      ]
+    },
+    "Format Message": {
+      "main": [
+        [{ "node": "Send Notification", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send Notification": {
+      "main": [
+        [{ "node": "Respond OK", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "1"
+}

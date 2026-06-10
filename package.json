@@ -1,0 +1,10 @@
+{
+  "name": "alcovia",
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../mobile && npm install",
+    "backend": "cd backend && npm run dev",
+    "mobile": "cd mobile && npm run web",
+    "start": "echo \"Run 'npm run backend' in one terminal and 'npm run mobile' in another\""
+  }
+}

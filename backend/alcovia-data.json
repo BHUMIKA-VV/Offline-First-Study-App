@@ -1,0 +1,248 @@
+{
+  "students": {
+    "student_001": {
+      "id": "student_001",
+      "coins": 120,
+      "focus_streak": 3,
+      "last_focus_date": "2026-06-10",
+      "today_focus_minutes": 45,
+      "last_today_date": "2026-06-10",
+      "updated_at": 1781110282759
+    }
+  },
+  "tasks": {
+    "task_01": {
+      "id": "task_01",
+      "student_id": "student_001",
+      "chapter_id": "ch_alg",
+      "subject_id": "sub_math",
+      "title": "Linear Equations",
+      "status": "done",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_02": {
+      "id": "task_02",
+      "student_id": "student_001",
+      "chapter_id": "ch_alg",
+      "subject_id": "sub_math",
+      "title": "Quadratic Equations",
+      "status": "in_progress",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_03": {
+      "id": "task_03",
+      "student_id": "student_001",
+      "chapter_id": "ch_alg",
+      "subject_id": "sub_math",
+      "title": "Polynomials",
+      "status": "not_started",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_04": {
+      "id": "task_04",
+      "student_id": "student_001",
+      "chapter_id": "ch_geo",
+      "subject_id": "sub_math",
+      "title": "Triangles",
+      "status": "done",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_05": {
+      "id": "task_05",
+      "student_id": "student_001",
+      "chapter_id": "ch_geo",
+      "subject_id": "sub_math",
+      "title": "Circles",
+      "status": "not_started",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_06": {
+      "id": "task_06",
+      "student_id": "student_001",
+      "chapter_id": "ch_phys",
+      "subject_id": "sub_sci",
+      "title": "Laws of Motion",
+      "status": "done",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_07": {
+      "id": "task_07",
+      "student_id": "student_001",
+      "chapter_id": "ch_phys",
+      "subject_id": "sub_sci",
+      "title": "Work & Energy",
+      "status": "done",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_08": {
+      "id": "task_08",
+      "student_id": "student_001",
+      "chapter_id": "ch_phys",
+      "subject_id": "sub_sci",
+      "title": "Waves",
+      "status": "in_progress",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_09": {
+      "id": "task_09",
+      "student_id": "student_001",
+      "chapter_id": "ch_chem",
+      "subject_id": "sub_sci",
+      "title": "Periodic Table",
+      "status": "done",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_10": {
+      "id": "task_10",
+      "student_id": "student_001",
+      "chapter_id": "ch_chem",
+      "subject_id": "sub_sci",
+      "title": "Chemical Bonding",
+      "status": "not_started",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_11": {
+      "id": "task_11",
+      "student_id": "student_001",
+      "chapter_id": "ch_gram",
+      "subject_id": "sub_eng",
+      "title": "Tenses",
+      "status": "done",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_12": {
+      "id": "task_12",
+      "student_id": "student_001",
+      "chapter_id": "ch_gram",
+      "subject_id": "sub_eng",
+      "title": "Articles & Prepositions",
+      "status": "in_progress",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_13": {
+      "id": "task_13",
+      "student_id": "student_001",
+      "chapter_id": "ch_lit",
+      "subject_id": "sub_eng",
+      "title": "Shakespeare Sonnets",
+      "status": "not_started",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    },
+    "task_14": {
+      "id": "task_14",
+      "student_id": "student_001",
+      "chapter_id": "ch_lit",
+      "subject_id": "sub_eng",
+      "title": "Modern Poetry",
+      "status": "not_started",
+      "deleted": false,
+      "logical_clock": 0,
+      "device_id": "seed",
+      "updated_at": 1781110282759
+    }
+  },
+  "sessions": {},
+  "subjects": {
+    "sub_math": {
+      "id": "sub_math",
+      "student_id": "student_001",
+      "name": "Mathematics",
+      "color": "#FF6B6B"
+    },
+    "sub_sci": {
+      "id": "sub_sci",
+      "student_id": "student_001",
+      "name": "Science",
+      "color": "#4ECDC4"
+    },
+    "sub_eng": {
+      "id": "sub_eng",
+      "student_id": "student_001",
+      "name": "English",
+      "color": "#45B7D1"
+    }
+  },
+  "chapters": {
+    "ch_alg": {
+      "id": "ch_alg",
+      "subject_id": "sub_math",
+      "student_id": "student_001",
+      "name": "Algebra",
+      "order_idx": 0
+    },
+    "ch_geo": {
+      "id": "ch_geo",
+      "subject_id": "sub_math",
+      "student_id": "student_001",
+      "name": "Geometry",
+      "order_idx": 1
+    },
+    "ch_phys": {
+      "id": "ch_phys",
+      "subject_id": "sub_sci",
+      "student_id": "student_001",
+      "name": "Physics",
+      "order_idx": 0
+    },
+    "ch_chem": {
+      "id": "ch_chem",
+      "subject_id": "sub_sci",
+      "student_id": "student_001",
+      "name": "Chemistry",
+      "order_idx": 1
+    },
+    "ch_gram": {
+      "id": "ch_gram",
+      "subject_id": "sub_eng",
+      "student_id": "student_001",
+      "name": "Grammar",
+      "order_idx": 0
+    },
+    "ch_lit": {
+      "id": "ch_lit",
+      "subject_id": "sub_eng",
+      "student_id": "student_001",
+      "name": "Literature",
+      "order_idx": 1
+    }
+  }
+}

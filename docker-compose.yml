@@ -1,0 +1,50 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - alcovia-data:/app/data
+    environment:
+      - N8N_WEBHOOK_URL=http://n8n:5678/webhook/focus-session-completed
+      - DATA_DIR=/app/data
+    networks:
+      - alcovia
+    restart: unless-stopped
+
+  mobile:
+    build: ./mobile
+    ports:
+      - "8081:8081"
+    environment:
+      - EXPO_PUBLIC_BACKEND_URL=http://localhost:3001
+    networks:
+      - alcovia
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n-data:/home/node/.n8n
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=false
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://n8n:5678
+      - GENERIC_TIMEZONE=Asia/Kolkata
+    networks:
+      - alcovia
+    restart: unless-stopped
+
+volumes:
+  alcovia-data:
+  n8n-data:
+
+networks:
+  alcovia:
+    driver: bridge
