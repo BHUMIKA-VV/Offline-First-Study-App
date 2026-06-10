@@ -146,13 +146,4 @@ The workflow sends notifications to the mock sink at `POST /api/notify` (no real
 | GET | `/api/notify` | View received notifications |
 | GET | `/health` | Health check |
 
----
 
-## What I left out / next steps
-
-- **Real WhatsApp delivery** — the n8n workflow calls the mock sink; swapping in AiSensy/Twilio is a 1-node change
-- **Auth** — single hardcoded `student_001`; production would add JWT
-- **Efficient delta sync** — currently sends full pending queue; could use server cursor/watermark to send only diffs
-- **3+ device convergence** — works conceptually (same merge logic), but not tested with 3 simultaneous clients
-- **Mid-session crash recovery** — `in_progress` sessions are restored from local storage on reload, but wall-clock elapsed time is recalculated from `started_at_wall`; a very long background sleep could mis-trigger the app-switch abandonment
-- **Conflict UI** — ties resolved automatically; could surface a modal asking the user to pick
